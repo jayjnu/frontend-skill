@@ -1,24 +1,31 @@
 # frontend-skill
 
-Opinionated frontend operating rules for agentic coding: UI-first workflow, mandatory Storybook catalog, and pure/composable component contracts.
+Opinionated frontend operating rules for agentic coding: UI-first workflow, mandatory Storybook catalog, pure/composable component contracts, and read-only workspace audits.
 
 ## Install as an Agent Skill
 
-npm:
+Install all skills:
+
+```bash
+npm exec --yes --package skills -- skills add jayjnu/frontend-skill --skill '*'
+```
+
+Install only the implementation rules skill:
 
 ```bash
 npm exec --yes --package skills -- skills add jayjnu/frontend-skill --skill agentic-frontend-ui
 ```
 
-npx:
+Install only the audit skill:
+
+```bash
+npm exec --yes --package skills -- skills add jayjnu/frontend-skill --skill agentic-frontend-ui-audit
+```
+
+npx / pnpm equivalents:
 
 ```bash
 npx --package skills skills add jayjnu/frontend-skill --skill agentic-frontend-ui
-```
-
-pnpm:
-
-```bash
 pnpm dlx skills add jayjnu/frontend-skill --skill agentic-frontend-ui
 ```
 
@@ -64,7 +71,8 @@ pi config -l
 
 ## Contents
 
-- `skills/agentic-frontend-ui/` — Agent Skill docs.
+- `skills/agentic-frontend-ui/` — implementation rules and enforcement guidance.
+- `skills/agentic-frontend-ui-audit/` — read-only workspace compliance audit.
 - `extensions/agentic-frontend-ui.ts` — pi extension with a small `/agentic-frontend-ui` reference command.
 
 Core rules:
