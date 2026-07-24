@@ -22,12 +22,12 @@ This skill is not a suggestion list. If this skill is installed, the project has
 
 Before implementing frontend UI:
 
-1. Read [UI-first workflow](./ui-first-workflow.md).
-2. Read [Storybook requirement](./storybook-requirement.md).
-3. Read [Pure UI component contract](./pure-ui-contract.md).
-4. Read [Enforcement patterns](./enforcement.md).
-5. For greenfield projects, follow [Greenfield init](./greenfield-init.md).
-6. For brownfield projects, follow [Brownfield migration](./brownfield-migration.md).
+1. Read [UI-first workflow](./docs/ui-first-workflow.md).
+2. Read [Storybook requirement](./docs/storybook-requirement.md).
+3. Read [Pure UI component contract](./docs/pure-ui-contract.md).
+4. Read [Enforcement patterns](./docs/enforcement.md).
+
+For Storybook installation, greenfield setup, brownfield migration, custom catalog migration, or `AGENTS.md` references, explicitly invoke `agentic-frontend-ui-init`.
 
 ## Minimum UI Plan
 

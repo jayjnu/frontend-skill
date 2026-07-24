@@ -46,41 +46,11 @@ For every meaningful UI surface:
 3. Render the pure UI entry, not the app-bound adapter.
 4. Use fixtures, not live data providers.
 
-## Adoption Rules
+## Setup and Migration
 
-### Greenfield
+This document defines the rule. It does not perform project setup.
 
-Add Storybook during project scaffolding before feature UI work.
-
-Minimum initial stories:
-
-- design tokens
-- typography
-- spacing / layout primitives
-- base controls
-- feedback states
-- sample surface with state matrix
-
-### Brownfield, no catalog
-
-Add Storybook before new feature UI work. Do not migrate the whole app first. Start with:
-
-- Storybook install
-- current feature pure UI stories
-- state matrix for the current feature
-- only the existing base components needed by the current work
-
-### Brownfield, custom catalog exists
-
-Add Storybook anyway.
-
-Migration order:
-
-1. Install Storybook.
-2. Inventory existing catalog surfaces.
-3. Add new UI only to Storybook.
-4. Move touched legacy UI into Storybook when modified.
-5. Track gaps between legacy catalog and Storybook as debt/metric.
+For greenfield setup, brownfield migration, Storybook installation, custom catalog migration, or `AGENTS.md` references, explicitly invoke `agentic-frontend-ui-init`.
 
 ## Completion Rule
 
