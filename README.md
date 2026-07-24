@@ -1,0 +1,51 @@
+# frontend-skill
+
+Opinionated frontend operating rules for agentic coding: UI-first workflow, mandatory Storybook catalog, and pure/composable component contracts.
+
+## Install as an Agent Skill
+
+npm:
+
+```bash
+npm exec --yes --package skills -- skills add jayjnu/frontend-skill --skill agentic-frontend-ui
+```
+
+npx:
+
+```bash
+npx --package skills skills add jayjnu/frontend-skill --skill agentic-frontend-ui
+```
+
+pnpm:
+
+```bash
+pnpm dlx skills add jayjnu/frontend-skill --skill agentic-frontend-ui
+```
+
+## Install as a pi package
+
+```bash
+pi install git:github.com/jayjnu/frontend-skill@main
+```
+
+For local development:
+
+```bash
+pnpm install
+pnpm check
+pi install ./
+# or one-off
+pi -e ./extensions/agentic-frontend-ui.ts
+```
+
+## Contents
+
+- `skills/agentic-frontend-ui/` — Agent Skill docs.
+- `extensions/agentic-frontend-ui.ts` — pi extension with a small `/agentic-frontend-ui` reference command.
+
+Core rules:
+
+1. No Storybook, no feature UI.
+2. No UI state matrix, no implementation.
+3. Application routes are not where UI is discovered. Storybook is.
+4. Pure UI must render from fixtures without data/router/auth/query providers.

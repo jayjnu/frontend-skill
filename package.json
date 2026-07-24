@@ -1,0 +1,31 @@
+{
+  "name": "@jayjnu/frontend-skill",
+  "version": "0.1.0",
+  "description": "Agentic frontend UI rules as a pi package and Agent Skill.",
+  "type": "module",
+  "packageManager": "pnpm@10.8.1",
+  "scripts": {
+    "check": "node --check extensions/agentic-frontend-ui.ts && npm pack --dry-run",
+    "skills:list": "skills add . -l --full-depth"
+  },
+  "keywords": [
+    "pi-package",
+    "agent-skills",
+    "frontend",
+    "storybook",
+    "agentic-coding"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "skills": "^1.5.20"
+  },
+  "files": [
+    "skills",
+    "extensions",
+    "README.md"
+  ],
+  "pi": {
+    "skills": ["./skills"],
+    "extensions": ["./extensions"]
+  }
+}
