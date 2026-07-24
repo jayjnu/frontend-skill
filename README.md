@@ -38,6 +38,30 @@ pi install ./
 pi -e ./extensions/agentic-frontend-ui.ts
 ```
 
+## Disable pi extension
+
+This package loads both the skill and the pi extension by default. To use only the skill, disable extensions in pi package filtering:
+
+```json
+{
+  "packages": [
+    {
+      "source": "git:github.com/jayjnu/frontend-skill@main",
+      "extensions": [],
+      "skills": ["skills/**"]
+    }
+  ]
+}
+```
+
+You can also manage this interactively:
+
+```bash
+pi config
+# or project-local overrides
+pi config -l
+```
+
 ## Contents
 
 - `skills/agentic-frontend-ui/` — Agent Skill docs.
