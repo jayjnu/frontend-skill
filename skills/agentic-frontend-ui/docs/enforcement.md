@@ -35,35 +35,37 @@ Rules:
 
 ## Story / Matrix Parity
 
-Maintain metadata or registry that connects surfaces, states, and stories.
+Encode the UI state matrix using the input type of the UI catalog library already used by the project.
 
-Minimum fields:
+For Storybook, that input type is story `args`. For another catalog or test renderer, use that tool's render-input type. Do not require a project-specific metadata key such as `meta.parameters.uiSurface` unless the project already standardizes on it.
+
+Minimum pattern:
 
 ```ts
-defineUiSurface({
-  id: "policy-list",
-  owner: "policy-management",
-  productConcept: "Policy List",
-  catalogPath: "Policy/List",
-  pureEntry: "PolicyListUi",
-  adapterEntry: "PolicyListAdapter",
-  states: {
-    loading: "handled",
-    empty: "handled",
-    error: "handled",
-    ready: "handled",
-    permissionDenied: "delegated",
-    readonly: "not-applicable",
-  },
-});
+type Scenario<TInput> =
+  | { status: "handled"; input: TInput }
+  | { status: "delegated"; to: string; reason: string }
+  | { status: "not-applicable"; reason: string };
+
+type ScenarioMatrix<TInput, TScenario extends string> = Record<TScenario, Scenario<TInput>>;
+
+type Story = StoryObj<typeof meta>;
+type StoryInput = NonNullable<Story["args"]>;
+
+const scenarioMatrix: ScenarioMatrix<StoryInput, "loading" | "empty" | "error" | "ready"> = {
+  loading: { status: "handled", input: { state: { kind: "loading" }, onCommand } },
+  empty: { status: "handled", input: { state: { kind: "empty" }, onCommand } },
+  error: { status: "handled", input: { state: { kind: "error", message: "Failed" }, onCommand } },
+  ready: { status: "handled", input: { state: { kind: "ready", items: [] }, onCommand } },
+};
 ```
 
 CI should check:
 
-- every `handled` state has a Storybook story
-- every story maps to a known surface
+- every `handled` scenario has an exported catalog entry
+- every handled scenario input is typed by the catalog library's input type
 - pure stories render without live providers
-- state names match the registry
+- delegated / not-applicable scenarios include `to` or `reason`
 
 ## Typed Slot Rule
 

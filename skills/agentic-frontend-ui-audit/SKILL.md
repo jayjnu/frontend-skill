@@ -70,7 +70,7 @@ Hard rule: no Storybook means the repo fails the UI catalog gate.
 
 Look for explicit state matrix or equivalent metadata:
 
-- `defineUiSurface`, `stateMatrix`, `uiSurface`, `catalogPath`, `productConcept`
+- scenario matrix definitions typed by Storybook `args` or the project catalog's render-input type
 - discriminated UI state unions
 - story coverage for loading / empty / error / success / disabled / readonly / permission states
 

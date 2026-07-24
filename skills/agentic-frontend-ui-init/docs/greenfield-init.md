@@ -9,7 +9,7 @@ For greenfield projects, Storybook and frontend enforcement are part of scaffold
 1. Install Storybook.
 2. Enable strict TypeScript settings where applicable.
 3. Define file roles for pure UI, adapters, stories, and contracts.
-4. Add a state matrix schema or registry helper.
+4. Add a convention that expresses the scenario matrix using Storybook `args` or the project's catalog render-input type.
 5. Add Storybook naming conventions.
 6. Add import boundary lint.
 7. Add CI checks for story/state parity.
